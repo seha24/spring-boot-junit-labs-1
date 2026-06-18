@@ -1,20 +1,41 @@
 package com.seha.junitlab;
 
-import org.junit.jupiter.api.Test;
-
-//import static org.junit.jupiter.api.Assertions.assertEquals;
-//import static org.junit.jupiter.api.Assertions.assertNotEquals;
-
-
+import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 
 class DemoUtilsTest {
 
+    DemoUtils demoUtils;
+
+    @BeforeEach
+    void setupBeforeEach(){
+
+        System.out.println("---- @BeforeEach is executed, before each test execution");
+        demoUtils = new DemoUtils();
+    }
+
+    @AfterEach
+    void tearDownAfterEach(){
+        System.out.println("---- @AfterEach is executed, after each test execution");
+    }
+
+
+    @BeforeAll
+    static void setupBeforeAll(){
+        System.out.println("-------- @BeforeAll is executed, before all tests execution");
+    }
+
+
+    @AfterAll
+    static void tearDownAfterAll(){
+        System.out.println("-------- @AfterAll is executed, after all tests execution");
+    }
+
+
     @Test
     void testEqualsAndNotEquals(){
-
-        DemoUtils demoUtils = new DemoUtils();
+        System.out.println("running test:   testEqualsAndNotEquals");
 
         assertEquals(6, demoUtils.add(2,4), "2 + 4 must be equal 6");
         assertNotEquals(8, demoUtils.add(2,4), "2 + 4 must not be equal 8");
@@ -24,7 +45,7 @@ class DemoUtilsTest {
     @Test
     void testNullAndNotNull(){
 
-        DemoUtils demoUtils = new DemoUtils();
+        System.out.println("running test:   testNullAndNotNull");
 
         String str1 = null;
         String str2 = "str2";
@@ -33,6 +54,5 @@ class DemoUtilsTest {
         assertNotNull(demoUtils.checkNull(str2), "Object must be not null");
 
     }
-
 
 }
