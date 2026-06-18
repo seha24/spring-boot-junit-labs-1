@@ -4,6 +4,7 @@ import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 
+@DisplayNameGeneration(DisplayNameGenerator.IndicativeSentences.class)
 class DemoUtilsTest {
 
     DemoUtils demoUtils;
@@ -17,7 +18,7 @@ class DemoUtilsTest {
     }
 
     @Test
-    @DisplayName("test: equals and not equals")
+    //@DisplayName("test: equals and not equals")
     void testEqualsAndNotEquals(){
         //System.out.println("running test:   testEqualsAndNotEquals");
 
@@ -27,7 +28,7 @@ class DemoUtilsTest {
 
 
     @Test
-    @DisplayName("test: null and not null")
+    //@DisplayName("test: null and not null")
     void testNullAndNotNull(){
 
         //System.out.println("running test:   testNullAndNotNull");
