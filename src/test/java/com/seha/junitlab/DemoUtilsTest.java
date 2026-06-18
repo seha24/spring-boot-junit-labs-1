@@ -4,7 +4,7 @@ import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 
-@DisplayNameGeneration(DisplayNameGenerator.IndicativeSentences.class)
+//@DisplayNameGeneration(DisplayNameGenerator.IndicativeSentences.class)
 class DemoUtilsTest {
 
     DemoUtils demoUtils;
@@ -18,7 +18,7 @@ class DemoUtilsTest {
     }
 
     @Test
-    //@DisplayName("test: equals and not equals")
+    @DisplayName("test: equals and not equals")
     void testEqualsAndNotEquals(){
         //System.out.println("running test:   testEqualsAndNotEquals");
 
@@ -28,7 +28,7 @@ class DemoUtilsTest {
 
 
     @Test
-    //@DisplayName("test: null and not null")
+    @DisplayName("test: null and not null")
     void testNullAndNotNull(){
 
         //System.out.println("running test:   testNullAndNotNull");
@@ -41,9 +41,34 @@ class DemoUtilsTest {
 
     }
 
+    @Test
+    @DisplayName("test: same and not same")
+    void testSameAndNotSame(){
+
+        String str1 = "academy";
+
+        assertSame(demoUtils.getAcademy(), demoUtils.getAcademyDuplicate(), "references should refer to same object");
+        assertNotSame(str1, demoUtils.getAcademy(), "references should not refer to same object");
+
+    }
+
+    @Test
+    @DisplayName("test: true and false")
+    void testTrueFalse(){
+
+        int value1 = 10;
+        int value2 = 9;
+
+        assertTrue(demoUtils.isGreater(value1,value2), "should return true");
+
+        //assertFalse(demoUtils.isGreater(value1,value2), "should return false");
+        assertFalse(demoUtils.isGreater(value2,value1), "should return false");
+    }
+
+
+
 
 /*
-
 
     @AfterEach
     void tearDownAfterEach(){

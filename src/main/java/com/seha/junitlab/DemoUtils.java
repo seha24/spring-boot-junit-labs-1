@@ -5,10 +5,10 @@ import java.util.List;
 
 public class DemoUtils {
 
-    private String academy = "hero Academy";
+    private String academy = "academy1";
     private String academyDuplicate = academy;
     private String[] firstThreeLettersOfAlphabet = {"A", "B", "C"};
-    private List<String> academyInList = List.of("he", "ro", "Quirk");
+    private List<String> academyInList = List.of("aca", "de", "my");
 
     public List<String> getAcademyInList() {
         return academyInList;
