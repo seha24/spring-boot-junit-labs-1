@@ -1,6 +1,9 @@
 package com.seha.junitlab;
 
 import org.junit.jupiter.api.*;
+
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 
@@ -26,7 +29,6 @@ class DemoUtilsTest {
         assertNotEquals(8, demoUtils.add(2,4), "2 + 4 must not be equal 8");
     }
 
-
     @Test
     @DisplayName("test: null and not null")
     void testNullAndNotNull(){
@@ -38,7 +40,6 @@ class DemoUtilsTest {
 
         assertNull(demoUtils.checkNull(str1), "Object must be null");
         assertNotNull(demoUtils.checkNull(str2), "Object must be not null");
-
     }
 
     @Test
@@ -65,7 +66,38 @@ class DemoUtilsTest {
         assertFalse(demoUtils.isGreater(value2,value1), "should return false");
     }
 
+    @Test
+    @DisplayName("test: array equals")
+    void testArrayEquals(){
 
+        String[] array1 = {"A","B","C"};
+
+        assertArrayEquals(array1,
+                demoUtils.getFirstThreeLettersOfAlphabet(),
+                "arrays should be same");
+    }
+
+    @Test
+    @DisplayName("test: iterable equals")
+    void testIterableEquals(){
+
+        List<String> collection1 = List.of("aca", "de", "my");
+
+        assertIterableEquals(collection1,
+                demoUtils.getAcademyInList(),
+                "iterables should be same");
+    }
+
+    @Test
+    @DisplayName("test: lines match")
+    void testLinesMatch(){
+
+        List<String> collection1 = List.of("aca", "de", "my");
+
+        assertLinesMatch(collection1,
+                demoUtils.getAcademyInList(),
+                "lines should match");
+    }
 
 
 /*
