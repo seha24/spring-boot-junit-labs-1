@@ -9,6 +9,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 //@DisplayNameGeneration(DisplayNameGenerator.IndicativeSentences.class)
+//@TestMethodOrder(MethodOrderer.MethodName.class)
+//@TestMethodOrder(MethodOrderer.DisplayName.class)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class DemoUtilsTest {
 
     DemoUtils demoUtils;
@@ -23,6 +26,7 @@ class DemoUtilsTest {
 
     @Test
     @DisplayName("test: equals and not equals")
+    @Order(2)
     void testEqualsAndNotEquals(){
         //System.out.println("running test:   testEqualsAndNotEquals");
 
@@ -32,6 +36,7 @@ class DemoUtilsTest {
 
     @Test
     @DisplayName("test: null and not null")
+    @Order(0)
     void testNullAndNotNull(){
 
         //System.out.println("running test:   testNullAndNotNull");
@@ -45,6 +50,7 @@ class DemoUtilsTest {
 
     @Test
     @DisplayName("test: same and not same")
+    @Order(-2)
     void testSameAndNotSame(){
 
         String str1 = "academy";
@@ -56,6 +62,7 @@ class DemoUtilsTest {
 
     @Test
     @DisplayName("test: true and false")
+    @Order(-2)
     void testTrueFalse(){
 
         int value1 = 10;
@@ -125,7 +132,6 @@ class DemoUtilsTest {
                 () -> demoUtils.checkTimeout(),
                 "method should execute within 3 seconds"
         );
-
     }
 
 
