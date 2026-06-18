@@ -62,4 +62,11 @@ public class DemoUtils {
         System.out.println("Sleeping over");
     }
 
+    public static void main(String[] args) {
+
+        DemoUtils demoUtils = new DemoUtils();
+        System.out.println(demoUtils.add(1,1));
+
+    }
+
 }

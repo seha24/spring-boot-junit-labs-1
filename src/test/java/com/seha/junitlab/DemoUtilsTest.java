@@ -2,6 +2,7 @@ package com.seha.junitlab;
 
 import org.junit.jupiter.api.*;
 
+import java.time.Duration;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -98,6 +99,35 @@ class DemoUtilsTest {
                 demoUtils.getAcademyInList(),
                 "lines should match");
     }
+
+    @DisplayName("test: throws and does not throw")
+    @Test
+    void testThrowsAndDoesNotThrow(){
+
+        assertThrows(Exception.class, ()-> demoUtils.throwException(-1), "should throw exception");
+
+        //assertDoesNotThrow(() -> demoUtils.throwException(-1), "should not throw an exception");
+        assertDoesNotThrow(() -> demoUtils.throwException(10), "should not throw an exception");
+    }
+
+    @Test
+    @DisplayName("test: timeout")
+    void testTimeout(){
+
+        /*
+        assertTimeoutPreemptively(Duration.ofSeconds(1),
+                                    () -> demoUtils.checkTimeout(),
+                                    "method should execute within 3 seconds"
+        );
+        */
+
+        assertTimeoutPreemptively(Duration.ofSeconds(3),
+                () -> demoUtils.checkTimeout(),
+                "method should execute within 3 seconds"
+        );
+
+    }
+
 
 
 /*
