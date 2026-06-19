@@ -1,6 +1,8 @@
 package com.seha.tdd;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvFileSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -48,7 +50,6 @@ class FizzBuzzTest {
         assertEquals(expected, FizzBuzz.compute(15), "should return FizzBuzz");
     }
 
-
     @Test
     @DisplayName("Not Divisible by three or five")
     @Order(4)
@@ -58,5 +59,17 @@ class FizzBuzzTest {
 
         assertEquals(expected, FizzBuzz.compute(1), "should return 1");
     }
+
+
+    @ParameterizedTest(name = "value={0}, expected={1}")
+    @CsvFileSource(resources = "/fizzbuzz-data-test.csv")
+    @DisplayName("Testing with csv file")
+    @Order(5)
+    void testWithCSVFile(int value, String expected){
+
+        assertEquals(expected, FizzBuzz.compute(value), "should return" + expected);
+    }
+
+
 
 }
