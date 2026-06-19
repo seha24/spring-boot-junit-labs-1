@@ -90,7 +90,7 @@ class FizzBuzzTest {
         assertEquals(expected, FizzBuzz.compute(value), "should return" + expected);
     }
 
-    
+
     @DisplayName("Testing with csv Source")
     @Order(7)
     @ParameterizedTest(name = "value={0}, expected={1}")
