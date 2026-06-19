@@ -1,10 +1,9 @@
 package com.seha.junitlab;
 
-import org.junit.jupiter.api.Disabled;
-import org.junit.jupiter.api.Order;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.condition.*;
 
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class ConditionalTest {
 
     @Test
