@@ -134,6 +134,14 @@ class DemoUtilsTest {
         );
     }
 
+    @Test
+    @DisplayName("test: multiply")
+    void testMultiply(){
+
+        assertEquals(10,demoUtils.multiply(5,2), "5 * 2 must be equal 10");
+
+    }
+
 
 
 /*
